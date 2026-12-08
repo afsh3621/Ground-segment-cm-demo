@@ -1,0 +1,23 @@
+# Parameter limit database (configuration item CI-002). Change only through a change request.
+[database]
+version = "2.0"
+
+[parameters.BATT_V]
+unit = "V"
+soft = [26.0, 33.0]
+hard = [24.0, 34.5]
+
+[parameters.BATT_T]
+unit = "degC"
+soft = [0.0, 35.0]
+hard = [-10.0, 45.0]
+
+[parameters.RW1_SPEED]
+unit = "rpm"
+soft = [-4500.0, 4500.0]
+hard = [-6000.0, 6000.0]
+
+[parameters.XBAND_PWR]
+unit = "W"
+soft = [8.0, 12.0]
+hard = [6.0, 14.0]

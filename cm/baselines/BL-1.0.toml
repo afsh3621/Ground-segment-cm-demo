@@ -1,0 +1,13 @@
+# Baseline BL-1.0 – first operational release ("as built"). Released by git tag v1.0.0.
+[baseline]
+id = "BL-1.0"
+tag = "v1.0.0"
+date = "2026-12-01"
+status = "superseded"
+change_requests = []
+
+[items]
+CI-001 = "1.0.0"
+CI-002 = "1.0"
+CI-003 = "1.0.0"
+CI-004 = "1.0"

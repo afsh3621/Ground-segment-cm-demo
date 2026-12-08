@@ -1,0 +1,12 @@
+id = "CR-002"
+title = "Report telemetry with unknown mnemonics instead of ignoring it"
+raised = "2026-12-03"
+raised_by = "Software maintenance"
+reason = "Samples for parameters missing from the database were silently dropped."
+affected_items = ["CI-001", "CI-003"]
+impact = "tmcheck 1.0.0 -> 1.1.0 (new UNKNOWN status); RPM spec version bump; new unit test."
+decision = "Approved"
+decided = "2026-12-04"
+implemented_in = "v1.1.0"
+status = "Closed"
+closed = "2026-12-08"

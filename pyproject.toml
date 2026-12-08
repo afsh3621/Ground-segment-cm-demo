@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tmcheck"
+dynamic = ["version"]
+description = "Telemetry limit checker - configuration item of a configuration management practice repo"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[project.scripts]
+tmcheck = "tmcheck.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "tmcheck.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

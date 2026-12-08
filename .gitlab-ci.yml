@@ -1,0 +1,56 @@
+# GitLab CI pipeline: test -> audit -> package (RPM) -> release
+stages: [test, audit, package, release]
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths: [.cache/pip]
+
+unit-tests:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install pytest
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+configuration-audit:
+  stage: audit
+  image: python:3.12-slim
+  script:
+    - python scripts/cm_audit.py
+    - python scripts/cm_status.py
+  artifacts:
+    paths: [reports/]
+
+rpm-package:
+  stage: package
+  image: fedora:41
+  script:
+    - dnf -y install rpm-build python3-devel python3-pip python3-setuptools python3-wheel
+    - VERSION=$(grep -oP '^Version:\s*\K\S+' packaging/tmcheck.spec)
+    - mkdir -p ~/rpmbuild/SOURCES
+    - tar czf ~/rpmbuild/SOURCES/tmcheck-$VERSION.tar.gz --transform "s,^,tmcheck-$VERSION/," src data pyproject.toml README.md LICENSE
+    - rpmbuild -ba packaging/tmcheck.spec
+    - mkdir -p dist && cp ~/rpmbuild/RPMS/noarch/*.rpm ~/rpmbuild/SRPMS/*.rpm dist/
+    # smoke test: install the package and run it on the sample telemetry
+    - dnf -y install dist/tmcheck-$VERSION-*.noarch.rpm
+    - tmcheck --version
+    - tmcheck /usr/share/tmcheck/limits.toml data/telemetry_sample.csv || test $? -eq 2
+  artifacts:
+    paths: [dist/]
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - echo "Releasing $CI_COMMIT_TAG"
+  release:
+    tag_name: $CI_COMMIT_TAG
+    description: "Baseline release $CI_COMMIT_TAG – see reports/cm_status.md in the pipeline artifacts."

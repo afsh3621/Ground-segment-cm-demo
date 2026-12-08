@@ -1,0 +1,12 @@
+id = "CR-001"
+title = "Add X-band transmitter power (XBAND_PWR) to the limit database"
+raised = "2026-12-02"
+raised_by = "Operations"
+reason = "Flight control team needs an alarm when downlink power drops below 6 W."
+affected_items = ["CI-002"]
+impact = "Limit database version 1.0 -> 2.0; tool code unchanged; regression tests extended."
+decision = "Approved"
+decided = "2026-12-03"
+implemented_in = "v1.1.0"
+status = "Closed"
+closed = "2026-12-08"

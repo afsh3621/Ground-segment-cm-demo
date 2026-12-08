@@ -1,0 +1,13 @@
+# Baseline BL-1.1 – adds the X-band power parameter (CR-001) and the UNKNOWN status (CR-002).
+[baseline]
+id = "BL-1.1"
+tag = "v1.1.0"
+date = "2026-12-08"
+status = "current"
+change_requests = ["CR-001", "CR-002"]
+
+[items]
+CI-001 = "1.1.0"
+CI-002 = "2.0"
+CI-003 = "1.1.0"
+CI-004 = "1.0"

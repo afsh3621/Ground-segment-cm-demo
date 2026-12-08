@@ -1,0 +1,39 @@
+# Configuration item register: product breakdown of the (tiny) "TM Monitoring" ground tool.
+# Every CI has an identifier, a type, an owner and the file(s) that make it up.
+# The version of each CI is read from the item itself by scripts/cm_audit.py, never typed twice.
+
+[product]
+id = "GS-TMMON"
+name = "Telemetry Monitoring Tool"
+
+[[item]]
+id = "CI-001"
+name = "tmcheck software"
+type = "SW"
+parent = "GS-TMMON"
+paths = ["src/tmcheck"]
+version_source = "src/tmcheck/__init__.py"
+
+[[item]]
+id = "CI-002"
+name = "Parameter limit database"
+type = "DATA"
+parent = "GS-TMMON"
+paths = ["data/limits.toml"]
+version_source = "data/limits.toml"
+
+[[item]]
+id = "CI-003"
+name = "RPM package specification"
+type = "SW"
+parent = "GS-TMMON"
+paths = ["packaging/tmcheck.spec"]
+version_source = "packaging/tmcheck.spec"
+
+[[item]]
+id = "CI-004"
+name = "Configuration Management Plan"
+type = "DOC"
+parent = "GS-TMMON"
+paths = ["docs/CM_PLAN.md"]
+version_source = "docs/CM_PLAN.md"

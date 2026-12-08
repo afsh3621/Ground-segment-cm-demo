@@ -1,0 +1,12 @@
+id = "CR-003"
+title = "Add reaction wheel 2 speed (RW2_SPEED) to the limit database"
+raised = "2026-12-08"
+raised_by = "Operations"
+reason = "Second reaction wheel is not yet monitored."
+affected_items = ["CI-002"]
+impact = "Limit database version 2.0 -> 2.1; tests extended."
+decision = "Pending"
+decided = ""
+implemented_in = ""
+status = "Open"
+closed = ""
