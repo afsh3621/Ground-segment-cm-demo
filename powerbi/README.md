@@ -1,6 +1,7 @@
 # Power BI dashboard – configuration status
 
-The pipeline writes three CSV tables to `reports/` (run `python scripts/cm_status.py` locally to get them too):
+The data is in `powerbi/data/` (written by `python scripts/cm_status.py --out powerbi/data`; the pipeline also
+attaches the same files to every release):
 
 | File | One row per | Useful for |
 |---|---|---|
@@ -8,16 +9,39 @@ The pipeline writes three CSV tables to `reports/` (run `python scripts/cm_statu
 | `change_requests.csv` | change request | open vs. closed CRs, CR cycle time (`cycle_days`) |
 | `baselines.csv` | baseline | release history, CRs per baseline |
 
-## Build the dashboard (Power BI Desktop, free, Windows)
+## 1. Load the data
 
-1. **Get data → Text/CSV** and load all three files from `reports/`.
-2. In **Model view**, nothing needs to be related for the first version.
-3. Visuals on one page:
-   - **Card**: count of `cr_id` filtered to `status` ≠ Closed → "Open change requests".
-   - **Card**: average of `cycle_days` → "Mean CR cycle time (days)".
-   - **Clustered bar**: `type` vs. count of `ci_id` → "Configuration items by type".
-   - **Table**: `ci_id`, `name`, `baseline_version`, `actual_version` with conditional formatting when they differ.
-   - **Line or column chart**: `baselines.csv` `date` vs. `change_requests` → "CRs per baseline".
-4. Save as `powerbi/cm_dashboard.pbix`, export a screenshot to `powerbi/cm_dashboard.png` and commit both.
+1. Power BI Desktop → **Get data → Text/CSV** → `powerbi/data/change_requests.csv` → **Load**.
+2. Repeat for `config_items.csv` and `baselines.csv`.
+3. Check the column types in **Table view**: `raised`, `decided`, `closed`, `date` = *Date*; `cycle_days`,
+   `change_requests` = *Whole number*.
 
-After a new change request or baseline, run the status script again and press **Refresh** in Power BI.
+## 2. Measures (Modeling → New measure, on the `change_requests` table)
+
+```DAX
+Open CRs = CALCULATE ( COUNTROWS ( change_requests ), change_requests[status] <> "Closed" )
+Closed CRs = CALCULATE ( COUNTROWS ( change_requests ), change_requests[status] = "Closed" )
+Mean CR cycle time (days) = AVERAGE ( change_requests[cycle_days] )
+Version mismatches = CALCULATE ( COUNTROWS ( config_items ),
+                       FILTER ( config_items, config_items[baseline_version] <> config_items[actual_version] ) )
+```
+
+## 3. Visuals (one page, title "Configuration Status – GS-TMMON")
+
+| Visual | Fields |
+|---|---|
+| Card | `Open CRs` |
+| Card | `Closed CRs` |
+| Card | `Mean CR cycle time (days)` |
+| Card | `Version mismatches` (should be 0 – the same rule as the configuration audit) |
+| Donut chart | Legend `change_requests[status]`, Values count of `cr_id` |
+| Clustered bar chart | Y-axis `config_items[type]`, X-axis count of `ci_id` |
+| Table | `config_items`: `ci_id`, `name`, `type`, `baseline_version`, `actual_version` |
+| Column chart | X-axis `baselines[baseline_id]`, Y-axis `baselines[change_requests]` |
+| Table | `change_requests`: `cr_id`, `title`, `status`, `cycle_days`, `implemented_in` |
+
+## 4. Save and publish in the repo
+
+- **File → Save as** `powerbi/cm_dashboard.pbix`.
+- **File → Export → Export to PDF**, or a screenshot, as `powerbi/cm_dashboard.png`.
+- Commit both. After a new change request or baseline, run the status script again and press **Refresh**.

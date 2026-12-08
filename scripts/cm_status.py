@@ -2,13 +2,14 @@
 The CSV files are the data source for the Power BI dashboard (see powerbi/README.md)."""
 from __future__ import annotations
 
+import argparse
 import csv
 from datetime import date
 from pathlib import Path
 
 from cmlib import ROOT, actual_version, baselines, change_requests, current_baseline, register
 
-OUT = ROOT / "reports"
+OUT = ROOT / "reports"   # overridden by --out
 
 
 def _days(a: str, b: str) -> str:
@@ -23,7 +24,11 @@ def write_csv(name: str, header: list[str], rows: list[list]) -> None:
 
 
 def main() -> None:
-    OUT.mkdir(exist_ok=True)
+    global OUT
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", default=str(ROOT / "reports"), help="output folder (powerbi/data for the dashboard)")
+    OUT = Path(ap.parse_args().out)
+    OUT.mkdir(parents=True, exist_ok=True)
     reg = register()
     bl = current_baseline()
     items = reg["item"]

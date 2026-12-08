@@ -1,0 +1,5 @@
+ci_id,name,type,parent,baseline_version,actual_version
+CI-001,tmcheck software,SW,GS-TMMON,1.1.0,1.1.0
+CI-002,Parameter limit database,DATA,GS-TMMON,2.0,2.0
+CI-003,RPM package specification,SW,GS-TMMON,1.1.0,1.1.0
+CI-004,Configuration Management Plan,DOC,GS-TMMON,1.0,1.0

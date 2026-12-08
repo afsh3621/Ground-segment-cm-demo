@@ -22,7 +22,7 @@ CI/CD work I do as a verification engineer.
 | `scripts/cm_status.py` | Status accounting: Markdown report + CSV for Power BI |
 | `docs/CM_PLAN.md` | The CM plan these files follow |
 | `.gitlab-ci.yml` / `.github/workflows/ci.yml` | test → audit → RPM → release |
-| `powerbi/` | How to build the dashboard from the CSV tables |
+| `powerbi/` | Dashboard guide and its data (`powerbi/data/`) |
 
 ## Run it locally
 
@@ -30,7 +30,7 @@ CI/CD work I do as a verification engineer.
 pip install pytest
 pytest                                        # unit tests
 python scripts/cm_audit.py                    # configuration audit
-python scripts/cm_status.py                   # writes reports/
+python scripts/cm_status.py                   # writes reports/ (--out powerbi/data for the dashboard)
 PYTHONPATH=src python -m tmcheck.cli data/limits.toml data/telemetry_sample.csv
 ```
 

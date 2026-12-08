@@ -1,0 +1,4 @@
+cr_id,title,status,decision,raised,decided,closed,cycle_days,implemented_in,affected_items
+CR-001,Add X-band transmitter power (XBAND_PWR) to the limit database,Closed,Approved,2026-12-02,2026-12-03,2026-12-08,6,v1.1.0,CI-002
+CR-002,Report telemetry with unknown mnemonics instead of ignoring it,Closed,Approved,2026-12-03,2026-12-04,2026-12-08,5,v1.1.0,CI-001;CI-003
+CR-003,Add reaction wheel 2 speed (RW2_SPEED) to the limit database,Open,Pending,2026-12-08,,,,,CI-002
